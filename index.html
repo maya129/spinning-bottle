@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>The New Spinning Bottle 🍾</title>
+    <meta name="description" content="The ultimate party game — spin, dare, duel, and drink!" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- Desktop decorative background -->
+    <div id="desktop-bg" aria-hidden="true"></div>
+
+    <!-- ─── Game Container ────────────────────────────────── -->
+    <div id="game-container">
+
+        <!-- ═══ WELCOME SCREEN ══════════════════════════════ -->
+        <section data-screen="welcome">
+            <div class="welcome-content">
+                <div class="logo-icon" aria-hidden="true">🍾</div>
+                <h1 class="game-title">The New Spinning Bottle</h1>
+                <p class="welcome-hint" id="welcome-hint">Press SPACE to Start</p>
+            </div>
+        </section>
+
+        <!-- ═══ SETUP SCREEN ════════════════════════════════ -->
+        <section data-screen="setup" class="hidden">
+            <div class="setup-header">
+                <h2>Set Up Your Game</h2>
+                <p>Add at least 2 players to begin</p>
+            </div>
+
+            <!-- Add player -->
+            <form id="add-player-form" class="glass-card" autocomplete="off">
+                <div class="player-input-group">
+                    <input type="text" id="player-name-input" placeholder="Enter player name…" maxlength="20"
+                        autofocus />
+                    <button type="submit" class="btn-add">Add</button>
+                </div>
+                <div id="player-list"></div>
+            </form>
+
+            <!-- Intensity -->
+            <div class="intensity-section glass-card" style="margin-top:1rem;">
+                <label>Intensity</label>
+                <div class="intensity-group">
+                    <button type="button" class="intensity-btn" data-intensity="soft">☁️ Soft</button>
+                    <button type="button" class="intensity-btn" data-intensity="spicy">🌶️ Spicy</button>
+                    <button type="button" class="intensity-btn" data-intensity="chaos">🔥 Chaos</button>
+                </div>
+            </div>
+
+            <!-- Start -->
+            <button type="button" id="btn-start" class="btn-start" style="margin-top:1.5rem;" disabled>
+                Start Game 🚀
+            </button>
+        </section>
+
+        <!-- ═══ GAME SCREEN ═════════════════════════════════ -->
+        <section data-screen="game" class="hidden game-screen">
+            <!-- Current turn -->
+            <div class="current-turn-card glass-card">
+                <div class="turn-label">Current Turn</div>
+                <div id="current-player-name">—</div>
+            </div>
+
+            <!-- Action area (tap / keyboard zone) -->
+            <div id="game-action-area">
+                <p id="game-instruction">Waiting…</p>
+            </div>
+
+            <!-- Mini-game overlay (wheel / slots / roulette render here) -->
+            <div id="minigame-overlay"></div>
+
+            <!-- Scoreboard -->
+            <div class="scoreboard-section glass-card">
+                <h3>Scoreboard</h3>
+                <div id="scoreboard"></div>
+            </div>
+        </section>
+
+    </div><!-- /game-container -->
+
+    <!-- ─── App Entry Point ───────────────────────────────── -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
